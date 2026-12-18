@@ -1,0 +1,5 @@
+*.sh text eol=lf
+*.v text eol=lf
+*.vh text eol=lf
+*.hex text eol=lf
+*.pt binary

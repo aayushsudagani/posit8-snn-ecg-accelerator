@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+venv/
+.venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# MIT-BIH data (download from PhysioNet; cached by data_loader.py)
+/data/
+*.zip
+
+# Default training / evaluation output
+/models/
+/models_stdp*/
+/results/
+/phase2_smote_rmlp/models/
+
+# Simulation and synthesis output
+obj_vl/
+tb_units_*
+tb_accel
+sim_accel*.log
+verilator_build.log
+hardware/fcsnn_posit8/vivado/
+*.jou
+vivado*.log

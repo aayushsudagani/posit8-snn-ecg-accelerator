@@ -1,0 +1,31 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  python-tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q test_modules.py test_stdp.py phase2_smote_rmlp/test_phase2.py
+  rtl-bit-exact:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y iverilog verilator
+      - name: Posit-8 unit tests and one golden beat (Icarus Verilog)
+        run: |
+          BEATS=1 bash rtl/fcsnn_posit/run_sim.sh | tee icarus.txt
+          test "$(grep -c '^PASS' icarus.txt)" -eq 4
+      - name: All 39 golden beats (Verilator)
+        run: |
+          bash rtl/fcsnn_posit/run_verilator.sh | tee verilator.txt
+          grep -q '^PASS' verilator.txt

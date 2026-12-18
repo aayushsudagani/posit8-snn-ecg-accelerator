@@ -1,0 +1,126 @@
+{
+  "source_checkpoint": "models_final/snn_posit8_es0.pt",
+  "frozen_model_sha256": "130cc86c3d44335a8ffc6a1085f0871f355cd1d49a1f5cca53878d2fda27b30d",
+  "mode": "posit8_es0",
+  "es": 0,
+  "use_rr": true,
+  "encoder": "hw_rate",
+  "architecture": [
+    290,
+    256,
+    128,
+    5
+  ],
+  "timesteps": 25,
+  "beta": 0.9,
+  "beta_code": "0x3A",
+  "threshold": 1.0,
+  "val_records": [
+    "118",
+    "124",
+    "205",
+    "223"
+  ],
+  "selected_epoch": 0,
+  "val_macro_f1": 0.5379385057724064,
+  "hparams": {
+    "lr": 0.0001,
+    "batch_size": 256,
+    "weight_decay": 0.001,
+    "input_dropout": 0.1,
+    "balance_power": 1.0
+  },
+  "init_from": "models_final/snn_fp32.pt",
+  "test_metrics_integer_model": {
+    "accuracy": 0.8375762210460647,
+    "majority_baseline": 0.8902819424040571,
+    "macro_f1": 0.49037142445310444,
+    "macro_se": 0.5276807883656036,
+    "per_class": {
+      "N": {
+        "Se": 0.8631524220710233,
+        "+P": 0.980208440291611,
+        "F1": 0.9179638199411022,
+        "support": 44239
+      },
+      "S": {
+        "Se": 0.30484485574305936,
+        "+P": 0.19907571987202274,
+        "F1": 0.24086021505376345,
+        "support": 1837
+      },
+      "V": {
+        "Se": 0.8860248447204969,
+        "+P": 0.7168341708542714,
+        "F1": 0.7925000000000001,
+        "support": 3220
+      },
+      "F": {
+        "Se": 0.05670103092783505,
+        "+P": 0.005580923389142567,
+        "F1": 0.010161662817551962,
+        "support": 388
+      },
+      "Q": {
+        "Se": 0.0,
+        "+P": 0.0,
+        "F1": 0.0,
+        "support": 7
+      }
+    }
+  },
+  "test_confusion_matrix_integer_model": [
+    [
+      38185,
+      2111,
+      137,
+      3806,
+      0
+    ],
+    [
+      276,
+      560,
+      980,
+      21,
+      0
+    ],
+    [
+      137,
+      137,
+      2853,
+      93,
+      0
+    ],
+    [
+      353,
+      5,
+      8,
+      22,
+      0
+    ],
+    [
+      5,
+      0,
+      2,
+      0,
+      0
+    ]
+  ],
+  "pytorch_vs_integer_agreement": {
+    "n": 49691,
+    "pred_agreement": 1.0,
+    "count_agreement": 1.0
+  },
+  "weight_hex_sha256": {
+    "w1": "5fa438ed16edb776ce05bb9cc8eda837e7959e3ecc4a91a35b335ba56bcfb8fd",
+    "w2": "e8c67e6335644b6298e1ed38289caa07bdb310205bea2d9e1809f2fba741ee9f",
+    "w3": "fe1f51204b3cb8b503e6390a9ffe8f5fa9c0a397fc31f0f3336a98ece10c015a"
+  },
+  "golden_beats": 39,
+  "rtl_verification": {
+    "tb_posit8_units (es0/1/2)": "PASS (Icarus + Verilator)",
+    "tb_fcsnn_posit8_accel, 39 golden beats": "39/39 bit-exact (Icarus Verilog and Verilator)",
+    "tb_fcsnn_posit8_accel, 300 random DS2 beats": "300/300 bit-exact (Verilator)",
+    "cycles_per_beat": 2727943
+  }
+}
