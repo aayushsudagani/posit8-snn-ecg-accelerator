@@ -47,22 +47,23 @@ This project answers both for a spiking neural network (SNN):
 
 ```mermaid
 flowchart TD
-    A["MIT-BIH ECG recording"] --> B["Band-pass filter, 0.5 to 40 Hz"]
-    B --> C["250-sample beat window"]
-    B --> D["RR-interval features, 40 bits"]
-    C --> E["290 input codes, 8-bit"]
+    A["ECG recording"] --> B["Band-pass"]
+    B --> C["Beat window"]
+    B --> D["RR features"]
+    C --> E["290 inputs"]
     D --> E
-
-    subgraph RTL["Verilog accelerator, repeated for T = 25 timesteps"]
-        F["Integer rate encoder"] --> G["LIF layer 1: 256 neurons"]
-        G --> H["LIF layer 2: 128 neurons"]
-        H --> I["LIF output: 5 neurons"]
-        I --> J["Spike counters and argmax"]
-    end
-
-    E --> F
-    J --> K["Beat class: N, S, V, F or Q"]
+    E --> F["Rate encoder"]
+    F --> G["256 LIF"]
+    G --> H["128 LIF"]
+    H --> I["5 LIF"]
+    I --> J["Argmax"]
+    J --> K["Beat class"]
+    classDef rtl fill:#1f6feb,stroke:#1f6feb,color:#ffffff
+    class F,G,H,I,J rtl
 ```
+
+- **Preprocessing (Python):** a 0.5 to 40 Hz band-pass filter, then a 250-sample window per beat plus 40 bits of RR-interval features, giving 290 8-bit inputs.
+- **Accelerator (Verilog, blue blocks):** an integer rate encoder and three layers of leaky integrate-and-fire (LIF) neurons run for 25 timesteps. The output neuron that spikes most sets the class: N, S, V, F or Q.
 
 Each neuron update runs in four steps:
 
@@ -75,9 +76,11 @@ The same trained model is checked at every level:
 
 ```mermaid
 flowchart LR
-    P["PyTorch model"] -->|"49,691 of 49,691 beats agree"| Q["Integer reference, hw_model.py"]
-    Q -->|"339 of 339 beats bit-exact"| R["Verilog RTL"]
+    P["PyTorch model"] --> Q["Integer model"] --> R["Verilog RTL"]
 ```
+
+- **PyTorch to integer model (`hw_model.py`):** identical on all 49,691 test beats.
+- **Integer model to RTL:** bit-exact on all 339 beats simulated.
 
 The arithmetic rules are documented in [`rtl/fcsnn_posit/README.md`](rtl/fcsnn_posit/README.md).
 
